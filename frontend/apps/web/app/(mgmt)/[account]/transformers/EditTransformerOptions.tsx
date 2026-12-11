@@ -239,8 +239,8 @@ export function constructDocsLink(source: TransformerSource): string {
     source == TransformerSource.GENERATE_JAVASCRIPT ||
     source == TransformerSource.TRANSFORM_JAVASCRIPT
   ) {
-    return `https://docs.neosync.dev/guides/custom-code-transformers`;
+    return `https://masksync.sidneiweber.com.br/guides/custom-code-transformers`;
   } else {
-    return `https://docs.neosync.dev/transformers/system#${name}`;
+    return `https://masksync.sidneiweber.com.br/transformers/system#${name}`;
   }
 }

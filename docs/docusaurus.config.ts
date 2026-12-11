@@ -8,11 +8,11 @@ const config: Config = {
   title: 'MaskSync',
   tagline: 'Open source Data Anonymization and Synthetic Data',
   favicon: 'img/logo_light_mode.png',
-  // Served from GitHub Pages: https://sidneiweber.github.io/masksync/
-  url: 'https://sidneiweber.github.io',
+  // Served from GitHub Pages under a custom domain
+  url: 'https://masksync.sidneiweber.com.br',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/masksync/',
+  baseUrl: '/',
   trailingSlash: false,
 
   // GitHub pages deployment config.

@@ -1,7 +1,8 @@
 name: Docs Deploy
 
-# Publishes docs/ to GitHub Pages: https://sidneiweber.github.io/masksync/
-# Requires Settings > Pages > Source = "GitHub Actions".
+# Publishes docs/ to GitHub Pages: https://masksync.sidneiweber.com.br
+# Requires Settings > Pages > Source = "GitHub Actions" and the custom domain
+# set there (a CNAME file is ignored when deploying from Actions).
 
 on:
   push:

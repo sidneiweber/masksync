@@ -7,6 +7,6 @@ export const siteConfig = {
   links: {
     discord: 'https://discord.com/invite/MFAMgnp4HF',
     github: 'https://github.com/sidneiweber/masksync',
-    docs: 'https://sidneiweber.github.io/masksync',
+    docs: 'https://masksync.sidneiweber.com.br',
   },
 };

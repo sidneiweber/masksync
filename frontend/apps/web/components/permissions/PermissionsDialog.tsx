@@ -59,7 +59,7 @@ export default function PermissionsDialog(props: Props): ReactElement {
           </div>
           <DialogDescription className="text-muted-foreground text-sm">
             Review the permissions that Neosync needs for your connection.{' '}
-            <LearnMoreLink href="https://sidneiweber.github.io/masksync/connections/postgres#permissions" />{' '}
+            <LearnMoreLink href="https://masksync.sidneiweber.com.br/connections/postgres#permissions" />{' '}
           </DialogDescription>
         </DialogHeader>
         <PermissionsDataTable

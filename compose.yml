@@ -13,7 +13,7 @@ include:
 services:
   app:
     container_name: neosync-app
-    image: ghcr.io/nucleuscloud/neosync/app:latest
+    image: ghcr.io/sidneiweber/masksync/app:${MASKSYNC_IMAGE_TAG:-latest}
     ports:
       - 3000:3000
     environment:
@@ -24,7 +24,6 @@ services:
       - NEOSYNC_API_BASE_URL=http://api:8080
       - NEXT_PUBLIC_APP_BASE_URL=http://localhost:3000
 
-      - POSTHOG_KEY=phc_qju45RhNvCDwYVdRyUjtWuWsOmLFaQZi3fmztMBaJip
 
       - AUTH_ENABLED=false
 
@@ -53,7 +52,7 @@ services:
 
   api:
     container_name: neosync-api
-    image: ghcr.io/nucleuscloud/neosync/api:latest
+    image: ghcr.io/sidneiweber/masksync/api:${MASKSYNC_IMAGE_TAG:-latest}
     ports:
       - 8080:8080
     command: serve connect
@@ -115,7 +114,7 @@ services:
 
   worker:
     container_name: neosync-worker
-    image: ghcr.io/nucleuscloud/neosync/worker:latest
+    image: ghcr.io/sidneiweber/masksync/worker:${MASKSYNC_IMAGE_TAG:-latest}
     environment:
       - NUCLEUS_ENV=dev
       - TEMPORAL_URL=temporal:7233

@@ -1,7 +1,7 @@
 # image Configure the API Docker Image
 image:
   # -- The default image repository
-  repository: ghcr.io/nucleuscloud/neosync/app
+  repository: ghcr.io/sidneiweber/masksync/app
   # -- Overrides the image tag whose default is {{ printf "v%s" .Chart.AppVersion }}
   tag:
   # -- Overrides the default K8s pull policy
@@ -118,11 +118,11 @@ ingress:
 
 analytics:
   # -- Enables analytics such as Posthog/Unify (if keys have been provided for them)
-  enabled: true
+  enabled: false
 
 posthog:
   # -- Posthog Key
-  key: phc_qju45RhNvCDwYVdRyUjtWuWsOmLFaQZi3fmztMBaJip
+  key:
   # host:
 
 unify:

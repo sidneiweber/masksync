@@ -28,6 +28,8 @@ You can see what information is captured by checking out the [unify-provider](ht
 
 ### Disabling Analytics
 
+Analytics are off by default and no analytics keys ship with the app. To turn them on, set `NEOSYNC_ANALYTICS_ENABLED=true` and provide your own `POSTHOG_KEY`.
+
 To fully disable analytics, set the `NEOSYNC_ANALYTICS_ENABLED=false` environment variable on the frontend (and eventually CLI, backend).
 All analytics are keyed off of this environment variable to make it easy to disable.
 

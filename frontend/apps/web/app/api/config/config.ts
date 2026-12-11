@@ -54,6 +54,6 @@ function isGcpConnectionsEnabled(): boolean {
 }
 
 function isAnalyticsEnabled(): boolean {
-  const val = process.env.NEOSYNC_ANALYTICS_ENABLED;
-  return val ? val === 'true' : true;
+  // Off unless explicitly opted in: this fork ships no analytics keys.
+  return process.env.NEOSYNC_ANALYTICS_ENABLED === 'true';
 }

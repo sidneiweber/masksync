@@ -12,7 +12,7 @@ A Helm chart for the Neosync App
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| analytics.enabled | bool | `true` | Enables analytics such as Posthog/Unify (if keys have been provided for them) |
+| analytics.enabled | bool | `false` | Enables analytics such as Posthog/Unify (if keys have been provided for them) |
 | auth.audience | string | `nil` | The audience that should be present in the JWT token |
 | auth.clientId | string | `nil` | The client id that will be used by the app to retrieve user tokens |
 | auth.clientSecret | string | `nil` | The client secret that will be used by the app |
@@ -31,7 +31,7 @@ A Helm chart for the Neosync App
 | fullnameOverride | string | `nil` | Fully overrides the chart name |
 | host | string | `"0.0.0.0"` | Sets the host that the backend will listen on. 0.0.0.0 is common for Kubernetes workloads. |
 | image.pullPolicy | string | `nil` | Overrides the default K8s pull policy |
-| image.repository | string | `"ghcr.io/nucleuscloud/neosync/app"` | The default image repository |
+| image.repository | string | `"ghcr.io/sidneiweber/masksync/app"` | The default image repository |
 | image.tag | string | `nil` | Overrides the image tag whose default is {{ printf "v%s" .Chart.AppVersion }} |
 | imagePullSecrets | list | `[]` | Define a list of image pull secrets that will be used by the deployment |
 | ingress.enabled | bool | `false` | Enable this if using K8s ingress to expose the backend to the internet |
@@ -48,7 +48,7 @@ A Helm chart for the Neosync App
 | otel.enabled | bool | `false` | whether or not to enable open telemetry settings |
 | otel.otlpPort | int | `4317` | Specifies the port that otel is listening on that the service will export metrics and traces to |
 | podAnnotations | object | `{}` | Provide a map of pod annotations that will be attached to the deployment's pod template annotations |
-| posthog.key | string | `"phc_qju45RhNvCDwYVdRyUjtWuWsOmLFaQZi3fmztMBaJip"` | Posthog Key |
+| posthog.key | string | `nil` | Posthog Key |
 | protometrics.enabled | bool | `false` |  |
 | resources.limits.cpu | string | `"500m"` | Sets the max CPU amount |
 | resources.limits.memory | string | `"512Mi"` | Sets the max Memory amount |

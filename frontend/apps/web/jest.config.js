@@ -1,6 +1,6 @@
-import type { Config } from 'jest';
-
-const config: Config = {
+// Plain JS so Jest can load its config without ts-node.
+/** @type {import('jest').Config} */
+const config = {
   preset: 'ts-jest',
   testEnvironment: 'node',
   verbose: true,

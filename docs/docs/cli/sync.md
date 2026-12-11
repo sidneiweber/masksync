@@ -28,11 +28,11 @@ The following options can be passed using the `neosync sync` command:
 
 ### General Options
 
-- `--api-key` - Neosync API Key. Takes precedence over `$NEOSYNC_API_KEY`
+- `--api-key` - MaskSync API Key. Takes precedence over `$NEOSYNC_API_KEY`
 - `--config` - Path to yaml config. Defaults to `neosync.yaml` in current directory.
-- `--connection-id` - Neosync connection id for sync data source. Takes precedence over config.
-- `--job-id` - Neosync job id for sync data source. For [AWS S3, GCP Cloud Storage] jobs only. Takes precedence over config.
-- `--job-run-id` - Neosync job run id for sync data source. For [AWS S3, GCP Cloud Storage] jobs only. Takes precedence over config.
+- `--connection-id` - MaskSync connection id for sync data source. Takes precedence over config.
+- `--job-id` - MaskSync job id for sync data source. For [AWS S3, GCP Cloud Storage] jobs only. Takes precedence over config.
+- `--job-run-id` - MaskSync job run id for sync data source. For [AWS S3, GCP Cloud Storage] jobs only. Takes precedence over config.
 - `--output` - Sets output type (auto, plain, tty). (default `auto`).
 - `--debug` - Sets the log level to debug and prints much more information. Works best with `--output plain`.
 
@@ -122,8 +122,8 @@ aws-dynamodb-destination:
 
 ## Circular Dependencies
 
-**Support for Circular Dependencies**: The CLI sync feature in Neosync is capable of managing both self-referencing circular dependencies and those involving multiple tables.
-In scenarios where the source data is not from a SQL database (like AWS S3) but the destination is a SQL database, Neosync utilizes the foreign key constraints of the destination
+**Support for Circular Dependencies**: The CLI sync feature in MaskSync is capable of managing both self-referencing circular dependencies and those involving multiple tables.
+In scenarios where the source data is not from a SQL database (like AWS S3) but the destination is a SQL database, MaskSync utilizes the foreign key constraints of the destination
 SQL database to effectively insert data. This approach ensures data integrity and respects the relational structure of the SQL database.
 
 **Nullable Columns:** For circular dependencies to work, at least one table involved in the dependency must have a column that is nullable.
@@ -134,6 +134,6 @@ SQL database to effectively insert data. This approach ensures data integrity an
 
 ## Syncing from AWS S3
 
-To synchronize data from a Neosync job with AWS S3 as the destination, you must provide either a job ID or job run ID. Using a job ID will sync data from the most recent job run.
+To synchronize data from a MaskSync job with AWS S3 as the destination, you must provide either a job ID or job run ID. Using a job ID will sync data from the most recent job run.
 During this process, the table constraints from the `destination-connection-url` database are used to determine the correct order for syncing the data. This ensures that the data is
 synchronized in a way that respects the relational structure and integrity of the local database.

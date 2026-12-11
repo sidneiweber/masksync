@@ -1,6 +1,6 @@
 ---
 title: User Defined Transformers
-description: Learn about Neosync's user defined transformers and how you can create one to implement custom anonymization logic
+description: Learn about MaskSync's user defined transformers and how you can create one to implement custom anonymization logic
 id: user-defined
 hide_title: false
 slug: /transformers/user-defined
@@ -20,7 +20,7 @@ The following sections will walk through how you can create both types of User D
 
 ## Cloning System Transformers
 
-Neosync ships with a number of system defined transformers that you can clone, update the configurations and then save it as a User Defined Transformer. This is helpful if you want to ensure that some transformers have certain configurations. For example, you may want to enforce that every column that uses a `generate_int64` transformer only produces positive integers. Below we show how to clone a system transformer and use that transformer within a schema mapping.
+MaskSync ships with a number of system defined transformers that you can clone, update the configurations and then save it as a User Defined Transformer. This is helpful if you want to ensure that some transformers have certain configurations. For example, you may want to enforce that every column that uses a `generate_int64` transformer only produces positive integers. Below we show how to clone a system transformer and use that transformer within a schema mapping.
 
 ### Creating a User Defined Transformer
 
@@ -52,7 +52,7 @@ Now we can finish the rest of our job configuration and the newly created user d
 
 ## Custom Code Transformers
 
-Neosync supports the ability to write your own custom logic using JavaScript.
+MaskSync supports the ability to write your own custom logic using JavaScript.
 
 There exist two different transformers that enable this. One of them is input-free, while the other is input-full, and allows you to transform incoming values.
 

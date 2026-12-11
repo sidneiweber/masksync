@@ -1,6 +1,6 @@
 ---
-title: Configuring Neosync with Terraform
-description: Learn how to use Neosync's Terraform provider within your GitOps flow to manage your Terraform infrastructure
+title: Configuring MaskSync with Terraform
+description: Learn how to use MaskSync's Terraform provider within your GitOps flow to manage your Terraform infrastructure
 id: terraform
 hide_title: false
 slug: /guides/terraform
@@ -8,11 +8,11 @@ slug: /guides/terraform
 
 ## Introduction
 
-Neosync ships with an official Terraform provider that can be used to create, read, update, and delete supported Neosync resources.
+MaskSync ships with an official Terraform provider that can be used to create, read, update, and delete supported MaskSync resources.
 
 ## Setup and Configuration
 
-Before configuring the Neosync provider, you'll need to know a few pieces of config data so that you can properly configure the provider.
+Before configuring the MaskSync provider, you'll need to know a few pieces of config data so that you can properly configure the provider.
 
 ### Endpoint Url
 
@@ -22,7 +22,7 @@ If configuring via Neosync Cloud, no endpoint is required as the provider alread
 
 #### _Self-Hosted_
 
-If self-hosting, the url to your self-hosted instance of Neosync API must be provided.
+If self-hosting, the url to your self-hosted instance of MaskSync API must be provided.
 It can be provided either directly to the provider as a configuration parameter, or via the `NEOSYNC_ENDPOINT` environment variable. This is detailed in the Terraform Registry docs as well.
 
 ### API Key
@@ -37,7 +37,7 @@ The API Key may be input as a variable to the provider, or provided in the envir
 ### Account Id
 
 Generally, this option is omitted as it is inferred through the API Key.
-If self-hosting Neosync and running without authentication, or simply wanting to be redundant, provide the account id to the provider or via the `NEOSYNC_ACCOUNT_ID` environment variable to explicitly tell the provider which account id to use.
+If self-hosting MaskSync and running without authentication, or simply wanting to be redundant, provide the account id to the provider or via the `NEOSYNC_ACCOUNT_ID` environment variable to explicitly tell the provider which account id to use.
 
 ## Terraform Registry Docs
 

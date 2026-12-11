@@ -1,6 +1,6 @@
 ---
 title: Installing
-description: Learn how to install the Neosync CLI onto your operating system of choice.
+description: Learn how to install the MaskSync CLI onto your operating system of choice.
 id: installing
 hide_title: false
 slug: /cli/installing
@@ -8,10 +8,10 @@ slug: /cli/installing
 
 # Installing the CLI
 
-Instructions on how to get the Neosync CLI installed on your local machine.
+Instructions on how to get the MaskSync CLI installed on your local machine.
 
-Neosync is delivered through a Command Line Interface (CLI) to make it easy for developers to use in their native workflows.
-The Neosync CLI lets you view accounts, jobs and sync data locally. To get started with Neosync, follow the instructions below to download the CLI.
+MaskSync is delivered through a Command Line Interface (CLI) to make it easy for developers to use in their native workflows.
+The MaskSync CLI lets you view accounts, jobs and sync data locally. To get started with MaskSync, follow the instructions below to download the CLI.
 
 ## MacOS
 
@@ -39,7 +39,7 @@ brew upgrade
 
 ## MacOS/Linux Direct Download
 
-Navigate to Neosync [releases](https://github.com/nucleuscloud/neosync/releases) page of the CLI repository in the Nucleus Github. From there you can choose which binary to download based on your machine's architecture.
+Navigate to MaskSync [releases](https://github.com/nucleuscloud/neosync/releases) page of the CLI repository in the Nucleus Github. From there you can choose which binary to download based on your machine's architecture.
 
 After you've downloaded and untarred the tarball, move it into your local bin to make it easy to run. If you're using Windows 10/11, see the Windows section below for more details.
 
@@ -84,11 +84,11 @@ Flags:
 Use "neosync [command] --help" for more information about a command.
 ```
 
-Now that you've successfully downloaded the Neosync CLI, you're ready to start building and deploying services. Check out the next section to get familiar with the Neosync CLI commands.
+Now that you've successfully downloaded the MaskSync CLI, you're ready to start building and deploying services. Check out the next section to get familiar with the MaskSync CLI commands.
 
 ## Windows 10/11 Direct Download
 
-Navigate to Neosync [releases](https://github.com/nucleuscloud/neosync/releases) page of the CLI repository in the Neosync Github. From there you can choose which binary to download based on your machine's architecture for Windows. Some examples are listed below.
+Navigate to MaskSync [releases](https://github.com/nucleuscloud/neosync/releases) page of the CLI repository in the upstream Neosync GitHub. From there you can choose which binary to download based on your machine's architecture for Windows. Some examples are listed below.
 
 After the download has completed, unzip the contents into a new folder. The most important file is neosync.exe. This can be left here, but a more appropriate place to move it would be to a folder such as: `C:\Neosync` or `C:\Apps\Neosync`
 
@@ -132,17 +132,17 @@ Use "neosync [command] --help" for more information about a command.
 
 ## Docker
 
-A Docker image is published that matches each official release of Neosync CLI. Each versioned image includes the Neosync CLI release with the same version number.
+A Docker image is published that matches each official release of MaskSync CLI. Each versioned image includes the MaskSync CLI release with the same version number.
 
-These images wrap the Neosync executable, allowing you to run Neosync subcommands by passing in their names and arguments as part of `docker run`.
+These images wrap the MaskSync executable, allowing you to run MaskSync subcommands by passing in their names and arguments as part of `docker run`.
 
 The list of images can be found on [Github](https://github.com/nucleuscloud/neosync/pkgs/container/neosync%2Fcli).
 
 ### Configuration
 
-The container will need further configuration so that Neosync can access configuration files, and possibly source code if the plan is to issue source-code deployments with Neosync CLI.
+The container will need further configuration so that MaskSync can access configuration files, and possibly source code if the plan is to issue source-code deployments with MaskSync CLI.
 
-See the example below for how to login to the CLI, and then view a list of environments in a Neosync account.
+See the example below for how to login to the CLI, and then view a list of environments in a MaskSync account.
 
 ```console
 docker run -it --rm -p 4242:4242 --mount source=neosynccfg,target=/root/.config/.neosync ghcr.io/nucleuscloud/neosync/cli:latest login
@@ -154,4 +154,4 @@ docker run -it --rm --mount source=neosynccfg,target=/root/.config/.neosync ghcr
 
 The command above will print out a list of environments that are in the account associated with the logged in credentials. Note that the port mapping isn't required here, as that is only necessary during the login flow.
 
-The docker volume is necessary in order to persist the Neosync CLI configuration data between runs. This today is namely used to persist auth data used during the login process so that it can be used with the other CLI commands.
+The docker volume is necessary in order to persist the MaskSync CLI configuration data between runs. This today is namely used to persist auth data used during the login process so that it can be used with the other CLI commands.

@@ -285,7 +285,11 @@ img {
 }
 
 .navbar__logo {
-  @apply flex w-[84px] h-[20px];
+  @apply flex w-6 h-6;
+}
+
+.navbar__title {
+  @apply text-xl font-semibold tracking-tight;
 }
 
 .navbar__logo img {

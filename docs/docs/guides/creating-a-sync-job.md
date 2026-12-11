@@ -34,7 +34,7 @@ In order to create a sync job:
 
 ![job-connect](https://assets.nucleuscloud.com/neosync/docs/new-sync-job-connections.png)
 
-5. Next is the Schema page. Here you can select how you want to transform your tables and columns with [**Transformers**](/core-concepts#transformers). There are a number of [transformers](/transformers/system) that Neosync ships with out of the box or you can create your own custom transformer.
+5. Next is the Schema page. Here you can select how you want to transform your tables and columns with [**Transformers**](/core-concepts#transformers). There are a number of [transformers](/transformers/system) that MaskSync ships with out of the box or you can create your own custom transformer.
 
 ![job-schema](/img/second.png)
 

@@ -1,10 +1,10 @@
 ---
-title: Neosync IP Ranges
+title: MaskSync IP Ranges
 description: Learn how to give Neosync Cloud access to your resources
 id: neosync-ip-ranges
 hide_title: false
 slug: /guides/neosync-ip-ranges
-# cSpell:words Neosync
+# cSpell:words MaskSync
 ---
 
 ## Introduction

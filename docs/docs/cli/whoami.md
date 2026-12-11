@@ -24,11 +24,11 @@ neosync whoami
 
 The following options can be passed using the `neosync whoami` command:
 
-- `--api-key` - Neosync API Key. Takes precedence over `$NEOSYNC_API_KEY`
+- `--api-key` - MaskSync API Key. Takes precedence over `$NEOSYNC_API_KEY`
 
 ## Environment Variables
 
-| Variable        | Description                                                                                              | Is Required | Default Value         |
-| --------------- | -------------------------------------------------------------------------------------------------------- | ----------- | --------------------- |
-| NEOSYNC_API_URL | The base url of the Neosync API. This can be overridden to connect to different Neosync API environments | false       | http://localhost:8080 |
-| NEOSYNC_API_KEY | The api key for Neosync API.                                                                             | false       |                       |
+| Variable        | Description                                                                                                | Is Required | Default Value         |
+| --------------- | ---------------------------------------------------------------------------------------------------------- | ----------- | --------------------- |
+| NEOSYNC_API_URL | The base url of the MaskSync API. This can be overridden to connect to different MaskSync API environments | false       | http://localhost:8080 |
+| NEOSYNC_API_KEY | The api key for MaskSync API.                                                                              | false       |                       |

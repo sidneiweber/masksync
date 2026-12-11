@@ -1,6 +1,6 @@
 ---
-title: Developing Neosync Locally
-description: Learn how to develop with Neosync Open Source locally in order to get up to speed with how Neosync works
+title: Developing MaskSync Locally
+description: Learn how to develop with MaskSync Open Source locally in order to get up to speed with how MaskSync works
 id: neosync-local-dev
 hide_title: false
 slug: /guides/neosync-local-dev
@@ -8,12 +8,12 @@ slug: /guides/neosync-local-dev
 
 ## Introduction
 
-This section goes into detail on each tool that is used for developing with Neosync locally.
+This section goes into detail on each tool that is used for developing with MaskSync locally.
 
-## Neosync DevContainer
+## MaskSync DevContainer
 
-Neosync has a pre-published [devcontainer](https://containers.dev/) that can be used to easily get a working Neosync dev environment.
-This container comes pre-packaged with all of the tools needed for developing Neosync, and works with Tilt or Compose, or Bare Metal setups.
+MaskSync has a pre-published [devcontainer](https://containers.dev/) that can be used to easily get a working MaskSync dev environment.
+This container comes pre-packaged with all of the tools needed for developing MaskSync, and works with Tilt or Compose, or Bare Metal setups.
 
 ## Setup with Compose
 
@@ -26,7 +26,7 @@ This container comes pre-packaged with all of the tools needed for developing Ne
 
 #### Buf Login
 
-Neosync uses Buf to generate code from our proto files. This is possible to do unauthenticated, but if done often (more than 10 requests in an hour), you will be rate limited. To combat this, you must login to the [BSR](https://buf.build) and create a user token.
+MaskSync uses Buf to generate code from our proto files. This is possible to do unauthenticated, but if done often (more than 10 requests in an hour), you will be rate limited. To combat this, you must login to the [BSR](https://buf.build) and create a user token.
 
 Afterwards, drop your token in the `backend/.env.dev.secrets` file.
 
@@ -56,7 +56,7 @@ Once everything is up and running, The app can be accessed locally at [http://lo
 
 ### Running Compose with Authentication
 
-This will stand up Keycloak with a pre-configured realm that will allow logging in to Neosync with a standard username and password, completely offline!
+This will stand up Keycloak with a pre-configured realm that will allow logging in to MaskSync with a standard username and password, completely offline!
 
 > **NB:** This requires a valid Neosync Enterprise license to be present in the API container. If you would like to try this out, please contact us.
 
@@ -74,14 +74,14 @@ make compose/dev/auth/down
 
 Developing with Kubernetes via Tilt is also an option, however it is a bit more setup and is heavier. The benefits of this are that it allows you to develop more closely to what a k8s production environment could look like.
 
-> Note: This was our original way of developing Neosync but we have transitioned to a docker compose setup for development.
+> Note: This was our original way of developing MaskSync but we have transitioned to a docker compose setup for development.
 > If you're trying this and run into issues. please reach out to us on Discord.
 
 ### Docker Desktop
 
 If using Docker Desktop, the host file path to the `.data` folder will need to be added to the File Sharing tab.
 
-The allow list can be found by first opening Docker Desktop. `Settings -> Resources -> File Sharing` and add the path to the Neosync repository.
+The allow list can be found by first opening Docker Desktop. `Settings -> Resources -> File Sharing` and add the path to the MaskSync repository.
 
 If you don't want to do this, the volume mappings can be removed by removing the PVC for Tilt.
 This comes at a negative of the local database not surviving restarts.
@@ -90,28 +90,28 @@ This comes at a negative of the local database not surviving restarts.
 
 Step 1 is to ensure that the `kind` cluster is up and running along with its registry.
 This can be manually created, or done simply with `ctlptl`.
-The cluster is declaratively defined [here](https://github.com/nucleuscloud/neosync/tree/main//tilt/kind/cluster.yaml)
+The cluster is declaratively defined [here](https://github.com/sidneiweber/masksync/tree/main//tilt/kind/cluster.yaml)
 
-The below command invokes the cluster-create script that can be found [here](https://github.com/nucleuscloud/neosync/tree/main//tilt/scripts/cluster-create.sh)
+The below command invokes the cluster-create script that can be found [here](https://github.com/sidneiweber/masksync/tree/main//tilt/scripts/cluster-create.sh)
 
 ```
 make cluster/create
 ```
 
 After the cluster has been successfully created, `tilt up` can be run to start up `neosync`.
-Refer to the top-level [Tiltfile](https://github.com/nucleuscloud/neosync/tree/main//Tiltfile) for a clear picture of everything that runs.
+Refer to the top-level [Tiltfile](https://github.com/sidneiweber/masksync/tree/main//Tiltfile) for a clear picture of everything that runs.
 Each dependency in the `neosync` repo is split into sub Tilt files so that they can be run in isolation, or in combination with other sub-resources more easily.
 
 Once everything is up and running, the app can be accessed locally at [http://localhost:3000](http://localhost:3000).
 
 ## Developing on Bare Metal
 
-You can develop Neosync totally on bare metal. Every service supports a .env file along with environment specific .env overrides.
+You can develop MaskSync totally on bare metal. Every service supports a .env file along with environment specific .env overrides.
 This way of developing isn't really used today as we've invested heavily in developing within containerized environments to be more closely aligned with a production environment.
 
 ## Tools
 
-This section contains a flat list of the tools that are used to develop Neosync and why.
+This section contains a flat list of the tools that are used to develop MaskSync and why.
 
 Detailed below are the main dependencies are descriptions of how they are utilized:
 
@@ -119,7 +119,7 @@ Detailed below are the main dependencies are descriptions of how they are utiliz
 
 If you're choosing to develop in a Tilt environment, this section is more important as it contains all of the K8s focused tooling.
 
-Tilt is a great tool that is used to automate the setup of a Kubernetes cluster. There are multiple `Tiltfile`'s throughout the code, along with a top-level one that is used to inject all of the K8s manifests to setup Neosync inside of a K8s cluster.
+Tilt is a great tool that is used to automate the setup of a Kubernetes cluster. There are multiple `Tiltfile`'s throughout the code, along with a top-level one that is used to inject all of the K8s manifests to setup MaskSync inside of a K8s cluster.
 
 This enables fast development, locally, while closely mimicking a real production environment.
 

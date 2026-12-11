@@ -7,7 +7,7 @@ import { themes } from 'prism-react-renderer';
 const config: Config = {
   title: 'MaskSync',
   tagline: 'Open source Data Anonymization and Synthetic Data',
-  favicon: 'img/logo_light_mode.png',
+  favicon: 'img/masksync-favicon.svg',
   // Served from GitHub Pages under a custom domain
   url: 'https://masksync.sidneiweber.com.br',
   // Set the /<baseUrl>/ pathname under which your site is served
@@ -95,7 +95,7 @@ const config: Config = {
           'open source, anonymization, data anonymization, synthetic data, data privacy, data security',
       },
     ],
-    image: 'img/docsOG.png',
+    image: 'img/masksync-og.png',
     colorMode: {
       defaultMode: 'light',
       disableSwitch: false,
@@ -103,10 +103,11 @@ const config: Config = {
       respectPrefersColorScheme: false,
     },
     navbar: {
+      title: 'masksync',
       logo: {
         alt: 'MaskSync',
-        srcDark: 'img/logo_and_text_dark_mode.png',
-        src: 'img/logo_and_text_light_mode.png',
+        srcDark: 'img/masksync-symbol-dark.svg',
+        src: 'img/masksync-symbol-light.svg',
       },
 
       items: [

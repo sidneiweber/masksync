@@ -1,6 +1,6 @@
 ---
 title: List
-description: Learn how to list Neosync accounts with the neosync accounts list command.
+description: Learn how to list MaskSync accounts with the neosync accounts list command.
 id: list
 hide_title: false
 slug: /cli/accounts/list
@@ -10,7 +10,7 @@ slug: /cli/accounts/list
 
 ## Overview
 
-Learn how to list Neosync accounts with the neosync accounts list command.
+Learn how to list MaskSync accounts with the neosync accounts list command.
 
 The `neosync accounts list` command is used to list the personal and team accounts for a user or api key.
 

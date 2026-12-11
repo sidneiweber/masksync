@@ -1,18 +1,18 @@
 ---
-title: Neosync Types
-description: Learn about Neosync's internal type system for data transformation
+title: MaskSync Types
+description: Learn about MaskSync's internal type system for data transformation
 id: neosync-types
 hide_title: false
 slug: /transformers/neosync-types
 ---
 
-# Neosync Types
+# MaskSync Types
 
-Neosync implements an internal type system to handle data transformations across different databases and formats. When using JavaScript transformers, these types are automatically converted to JavaScript native types and each field in the type is accessible as a property on the object.
+MaskSync implements an internal type system to handle data transformations across different databases and formats. When using JavaScript transformers, these types are automatically converted to JavaScript native types and each field in the type is accessible as a property on the object.
 
 ### NeosyncArray
 
-Represents array/list data types across databases. Can contain elements of any other Neosync type.
+Represents array/list data types across databases. Can contain elements of any other MaskSync type.
 
 ```go
 type NeosyncArray struct {

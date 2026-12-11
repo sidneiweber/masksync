@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: This section details Neosync CLI and all of its available commands.
+description: This section details MaskSync CLI and all of its available commands.
 id: intro
 hide_title: false
 slug: /cli/introduction
@@ -10,7 +10,7 @@ slug: /cli/introduction
 
 ## Introduction
 
-This section details Neosync CLI and all of its available commands.
+This section details MaskSync CLI and all of its available commands.
 
 ```console
 ➜  ~ neosync
@@ -43,11 +43,11 @@ There are a few global environment variables that are available on every request
 
 ### `NEOSYNC_API_KEY`
 
-Neosync API Key. Used if logging in via a system api key.
+MaskSync API Key. Used if logging in via a system api key.
 
 ### `NEOSYNC_API_URL`
 
-The url of the Neosync API to direct the request to.
+The url of the MaskSync API to direct the request to.
 
 ### Persisting CLI Environment Variables
 
@@ -62,7 +62,7 @@ NEOSYNC_API_URL: 'http://localhost:8080'
 ```
 
 The CLI uses [viper](https://github.com/spf13/viper) for environment management, and has various configuration options that come with it.
-You can find the environment setup method [here](https://github.com/nucleuscloud/neosync/blob/main/cli/internal/cmds/neosync/neosync.go#L80).
+You can find the environment setup method [here](https://github.com/sidneiweber/masksync/blob/main/cli/internal/cmds/neosync/neosync.go#L80).
 
 ### Full list
 

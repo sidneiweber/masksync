@@ -9,7 +9,7 @@ slug: /guides/viewing-job-run-logs
 
 ## Job Run Logs
 
-This section details the variety of ways that job run logs can be accessed depending on your Neosync environment.
+This section details the variety of ways that job run logs can be accessed depending on your MaskSync environment.
 
 ![Job Run Logs](/img/runlogs.png)
 
@@ -28,9 +28,9 @@ For the open source variant, you have a few options at your disposal.
 
 ### Docker Compose
 
-If you're running the docker compose setup or just trying out Neosync locally, there is currently no option within the UI to view logs.
+If you're running the docker compose setup or just trying out MaskSync locally, there is currently no option within the UI to view logs.
 
-To see these logs, you'll need to tail the running Neosync `worker` container.
+To see these logs, you'll need to tail the running MaskSync `worker` container.
 This can be done a variety of ways.
 
 If you ran `make compose/up` from the root, you can run the following command in your terminal:
@@ -49,7 +49,7 @@ docker logs neosync-worker -f
 
 ### Kubernetes
 
-If you're running in a Kubernetes environment, there are multiple ways to view worker logs, along with support for showing them natively in Neosync's UI.
+If you're running in a Kubernetes environment, there are multiple ways to view worker logs, along with support for showing them natively in MaskSync's UI.
 
 #### kubectl
 
@@ -59,13 +59,13 @@ The standard way of viewing the live pod logs:
 kubectl logs -n neosync deployment/neosync-worker -f`
 ```
 
-#### Neosync UI
+#### MaskSync UI
 
 > **NB:** This requires a valid Neosync Enterprise license for OSS deployments. If you would like to try this out, please contact us.
 
-Neosync can be configured to surface pod logs via the UI by configuring `neosync-api` to surface these.
+MaskSync can be configured to surface pod logs via the UI by configuring `neosync-api` to surface these.
 
-If you've deployed Neosync via the helm chart, this should come pre-configured with kubernetes pod logs.
+If you've deployed MaskSync via the helm chart, this should come pre-configured with kubernetes pod logs.
 
 This must be enabled both on the Frontend as well as on the backend as the frontend environment variable handles showing the components, while the backend enables the ability to actually surface and scrape the pod logs from the worker.
 
@@ -73,9 +73,9 @@ This are great for basic deployments, but will disappear on worker pod shutdown.
 
 ## Persistence with Loki
 
-Neosync has native support for surfacing logs that come from a [Grafana Loki](https://grafana.com/oss/loki/) instance (with a valid Neosync Enterprise license).
+MaskSync has native support for surfacing logs that come from a [Grafana Loki](https://grafana.com/oss/loki/) instance (with a valid Neosync Enterprise license).
 
-Please note that Neosync does not natively handle shipping logs to Loki, however it can natively handle querying a Loki instance to surface logs into Neosync UI.
+Please note that MaskSync does not natively handle shipping logs to Loki, however it can natively handle querying a Loki instance to surface logs into MaskSync UI.
 
 This can be configured by setting the `RUN_LOGS_TYPE` environment variable to `loki`, along with configuring the `RUN_LOGS_LOKICONFIG_BASEURL`.
 To see the full environment variables, view the [api env vars](../deploy/environment-variables.md#backend-api).

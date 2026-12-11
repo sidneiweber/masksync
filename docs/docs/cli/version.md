@@ -1,6 +1,6 @@
 ---
 title: Version
-description: Learn how to view the Neosync CLI Version with the neosync version command and neosync --version flag.
+description: Learn how to view the MaskSync CLI Version with the neosync version command and neosync --version flag.
 id: version
 hide_title: false
 slug: /cli/version
@@ -10,7 +10,7 @@ slug: /cli/version
 
 ## Overview
 
-Learn how to view the Neosync CLI Version with the neosync version command and neosync --version flag.
+Learn how to view the MaskSync CLI Version with the neosync version command and neosync --version flag.
 
 ## Command Usage
 
@@ -33,5 +33,5 @@ neosync version --output yaml
 neosync --version
 ```
 
-The top-level `--version` flag can be used to simply print out the Git tagged version of Neosync CLI.
+The top-level `--version` flag can be used to simply print out the Git tagged version of MaskSync CLI.
 For more details, it's recommended to use the `neosync version` command.

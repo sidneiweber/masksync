@@ -9,7 +9,7 @@ slug: /guides/custom-code-transformers
 
 ## Introduction
 
-Neosync supports the ability to write your own custom logic using JavaScript.
+MaskSync supports the ability to write your own custom logic using JavaScript.
 
 There exist two different transformers that enable this. One of them is input-free, while the other is input-full, and allows you to transform incoming values.
 
@@ -112,6 +112,6 @@ Calling the `toString()` method on the integer in order to return it correctly. 
 
 ## JavaScript Runtime
 
-Since Neosync is written in Go, we have to use a JavaScript-compatible runtime to invoke JS transformations. Today, we rely on [goja](https://github.com/dop251/goja). This works well and is written in native Golang. However, it does have limitations such as no 3rd party modules, and does not have full ES6 support (yet).
+Since MaskSync is written in Go, we have to use a JavaScript-compatible runtime to invoke JS transformations. Today, we rely on [goja](https://github.com/dop251/goja). This works well and is written in native Golang. However, it does have limitations such as no 3rd party modules, and does not have full ES6 support (yet).
 
 If running into anything strange with JS, it's worthwhile to check what Goja supports to see if you've hit any incompatibility errors.

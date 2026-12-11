@@ -8,9 +8,9 @@ slug: /quickstart
 
 ## Getting started
 
-In this quick start, we're going to walk through how you can seed a PostgreSQL database with synthetic data for better data security and privacy in your staging and local environments. This guide is meant to be the shortest path to setting up Neosync and running your first Job.
+In this quick start, we're going to walk through how you can seed a PostgreSQL database with synthetic data for better data security and privacy in your staging and local environments. This guide is meant to be the shortest path to setting up MaskSync and running your first Job.
 
-For this quick start, we're going to use [Neon](https://neon.tech) as our PostgreSQL provider. Neosync supports any PostgreSQL compatible database. Neosync also supports MySQL compatible databases. However, this quick start will focus on Postgres but the two can be configured very similarly.
+For this quick start, we're going to use [Neon](https://neon.tech) as our PostgreSQL provider. MaskSync supports any PostgreSQL compatible database. MaskSync also supports MySQL compatible databases. However, this quick start will focus on Postgres but the two can be configured very similarly.
 
 Let's get started.
 
@@ -44,13 +44,13 @@ You can do a quick sanity check by going to **Tables** and expanding the **Users
 
 ![neon-created-tables](/img/neon-show-table.gif)
 
-Nice! Okay, last step for Neon. Let's get our connection string so we can connect to Neon from Neosync.
+Nice! Okay, last step for Neon. Let's get our connection string so we can connect to Neon from MaskSync.
 We can find our connection string by going to **Dashboard**.
 The **Connection Details** section, under the **Connection String** sub-header, will be the connection string. Click on the copy icon to copy it to your computer's clipboard.
 
-## Setting up Neosync
+## Setting up MaskSync
 
-Let's get started with Neosync. First, sign up for a [Neosync account](https://app.neosync.dev).
+Let's get started with MaskSync. First, sign up for a [MaskSync account](https://app.neosync.dev).
 
 Sign in with an email/password or Google OAuth. Once you're logged in, you'll be directed to the **Jobs** page.
 
@@ -72,7 +72,7 @@ Click on **Submit** to move onto the last part.
 
 ### Creating a Job
 
-In order to generate data, we need to create a **Job** in Neosync. Let's click on **Jobs** and then click on **+ New Job**. We're now presented with two options:
+In order to generate data, we need to create a **Job** in MaskSync. Let's click on **Jobs** and then click on **+ New Job**. We're now presented with two options:
 
 ![neosync-test](/img/data-gen.png)
 
@@ -101,7 +101,7 @@ Next, in the **Table Selection** selection, click on the **public.users** checkb
 
 Once you've completed this, you'll see the **Transformer Mapping** table populate with the columns of the table.
 
-Lastly, we need to determine what kind of synthetic data we want to create and map that to our schema. Neosync has **Transformers** which are ways of creating synthetic data. Click on the **Select a Transformer** button in the **Transformer Mapping** table row to select a Transformer.
+Lastly, we need to determine what kind of synthetic data we want to create and map that to our schema. MaskSync has **Transformers** which are ways of creating synthetic data. Click on the **Select a Transformer** button in the **Transformer Mapping** table row to select a Transformer.
 
 Here is what to set up for the users table.
 
@@ -151,6 +151,6 @@ Looking pretty good! We have seeded our Neon database with 1000 rows of complete
 
 ## Conclusion
 
-In this quick start, we walked through how to seed a PostgreSQL database with 1000 rows of synthetic data using Neosync. This is just a small test and you can expand this to generate tens and hundreds of thousands or even millions of rows of data across any relational database. Neosync handles the referential integrity.
+In this quick start, we walked through how to seed a PostgreSQL database with 1000 rows of synthetic data using MaskSync. This is just a small test and you can expand this to generate tens and hundreds of thousands or even millions of rows of data across any relational database. MaskSync handles the referential integrity.
 
 Lastly, if you want to anonymize existing data then it's a similar workflow. The only difference is that you select the [Data Sync Job](https://www.neosync.dev/blog/neosync-neon-sync-job) and select a destination database.

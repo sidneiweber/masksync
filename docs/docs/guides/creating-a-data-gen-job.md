@@ -1,6 +1,6 @@
 ---
 title: Creating a Data Generation Job
-description: Learn how to create a data generation job in Neosync which allows you to generate synthetic data from scratch
+description: Learn how to create a data generation job in MaskSync which allows you to generate synthetic data from scratch
 id: creating-a-data-gen-job
 hide_title: false
 slug: /guides/creating-a-data-gen-job
@@ -34,7 +34,7 @@ In order to create a data generation job:
 
 ![job-connect](https://assets.nucleuscloud.com/neosync/docs/new-data-gen-job-connect.png)
 
-5. Next is the Schema page. Here you can select how you want to transform your tables and columns with [**Transformers**](/core-concepts#transformers). Select your schema and the table you want to transform and then the number of rows you want to generate. There are a number of [transformers](/transformers/system) that Neosync ships with out of the box or you can create your own custom transformer. Once you're done, you can click **Next**.
+5. Next is the Schema page. Here you can select how you want to transform your tables and columns with [**Transformers**](/core-concepts#transformers). Select your schema and the table you want to transform and then the number of rows you want to generate. There are a number of [transformers](/transformers/system) that MaskSync ships with out of the box or you can create your own custom transformer. Once you're done, you can click **Next**.
 
 ![job-schema](/img/fourth.png)
 

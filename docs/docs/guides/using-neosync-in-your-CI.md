@@ -1,6 +1,6 @@
 ---
-title: Using Neosync in CI
-description: Learn how to use Neosync in your CI pipelines in order to hydrate your CI databases with anonymized production data
+title: Using MaskSync in CI
+description: Learn how to use MaskSync in your CI pipelines in order to hydrate your CI databases with anonymized production data
 id: using-neosync-in-ci
 hide_title: false
 slug: /guides/using-neosync-in-ci
@@ -8,21 +8,21 @@ slug: /guides/using-neosync-in-ci
 
 ## Introduction
 
-Continuous Integration is a primary usecase for utilizing Neosync. It's often the case that integration or unit tests run in CI that need good data.
+Continuous Integration is a primary usecase for utilizing MaskSync. It's often the case that integration or unit tests run in CI that need good data.
 It's easy enough to spin up a Postgres or other kind of database using Github Actions, but the problem becomes hydrating that database with solid data that can be used for testing purposes.
 
-For this reason, we built the [neosync sync](../cli/sync.md) command to enable synchronizing a connection configured in Neosync to a locally hosted database, or any other database that may not otherwise be available over the internet easily.
+For this reason, we built the [neosync sync](../cli/sync.md) command to enable synchronizing a connection configured in MaskSync to a locally hosted database, or any other database that may not otherwise be available over the internet easily.
 
-Getting the CLI installed into a Github Action is task in itself, however. This is why we are offering a first class way to install the Neosync CLI.
+Getting the CLI installed into a Github Action is task in itself, however. This is why we are offering a first class way to install the MaskSync CLI.
 
-## Neosync CLI Github Action
+## MaskSync CLI Github Action
 
-We've built the [Setup Neosync CLI Action](https://github.com/nucleuscloud/setup-neosync-cli-action) Github Action that can be easily dropped into any job to immediately get setup with the Neosync CLI.
+We've built the [Setup MaskSync CLI Action](https://github.com/nucleuscloud/setup-neosync-cli-action) Github Action that can be easily dropped into any job to immediately get setup with the MaskSync CLI.
 The README for that action gives detailed instructions on how to get that set up. Afterwards, any `neosync` command can be run in subsequent jobs.
 
 ## Setup a Github Action to sync remote data to a CI Postgres Database
 
-This is a full example of a Github Action that pulls down data from a remotely configured Neosync Connection and hydrates the local Postgres database.
+This is a full example of a Github Action that pulls down data from a remotely configured MaskSync Connection and hydrates the local Postgres database.
 
 If you want to try this with a sample dataset, there is a good one on [sqltutorial.org](https://www.sqltutorial.org/sql-sample-database/)
 

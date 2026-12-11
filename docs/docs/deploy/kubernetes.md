@@ -1,6 +1,6 @@
 ---
 title: Kubernetes
-description: The Kubernetes guide covers how to deploy Neosync specific resources.
+description: The Kubernetes guide covers how to deploy MaskSync specific resources.
 id: kubernetes
 hide_title: false
 slug: /deploy/kubernetes
@@ -8,13 +8,13 @@ slug: /deploy/kubernetes
 
 ## Kubernetes
 
-The Kubernetes guide covers how to deploy Neosync specific resources.
+The Kubernetes guide covers how to deploy MaskSync specific resources.
 Deploying a Postgres database and Temporal instances are not covered under this guide.
 See the external dependency section below for more information regarding these resources.
 
-## Neosync Helm Chart Layout
+## MaskSync Helm Chart Layout
 
-Neosync can be deployed to Kubernetes easily with the assistance of Helm charts.
+MaskSync can be deployed to Kubernetes easily with the assistance of Helm charts.
 
 We currently publish four different helm charts for maximum flexibility.
 This page will detail the purpose of each one and how it can be used to deploy to Kubernetes.
@@ -22,43 +22,43 @@ This page will detail the purpose of each one and how it can be used to deploy t
 All of our helm charts are deployed as OCI helm charts and require Helm3 to use.
 Our images are published directly to the Github Container registry at: `ghcr.io/nucleuscloud/neosync/helm`.
 
-When a release of Neosync is made, all of these resources are tagged and released at the same version.
-If using the Neosync AIO chart at version `v1.0.0`, it will use `v1.0.0` of the api, app, and worker.
+When a release of MaskSync is made, all of these resources are tagged and released at the same version.
+If using the MaskSync AIO chart at version `v1.0.0`, it will use `v1.0.0` of the api, app, and worker.
 
 ### API
 
 The API Helm chart can be used to deploy just the backend API server.
-The chart itself can be found [here](https://github.com/nucleuscloud/neosync/tree/main/backend/charts/api).
+The chart itself can be found [here](https://github.com/sidneiweber/masksync/tree/main/backend/charts/api).
 
-The local dev edition can be found in the [helmfile](https://github.com/nucleuscloud/neosync/blob/main/backend/dev/helm/api/helmfile.yaml) that is used by our dev Tilt instance.
+The local dev edition can be found in the [helmfile](https://github.com/sidneiweber/masksync/blob/main/backend/dev/helm/api/helmfile.yaml) that is used by our dev Tilt instance.
 
 The full image can be docker pulled via: `docker pull ghcr.io/nucleuscloud/neosync/helm/api:latest`
 
 ### App
 
 The APP Helm chart can be used to deploy just the frontend APP.
-The chart itself can be found [here](https://github.com/nucleuscloud/neosync/tree/main/frontend/charts/app).
+The chart itself can be found [here](https://github.com/sidneiweber/masksync/tree/main/frontend/charts/app).
 
-The local dev edition can be found in the [helmfile](https://github.com/nucleuscloud/neosync/blob/main/frontend/apps/web/dev/helm/app/helmfile.yaml) that is used by our dev Tilt instance.
+The local dev edition can be found in the [helmfile](https://github.com/sidneiweber/masksync/blob/main/frontend/apps/web/dev/helm/app/helmfile.yaml) that is used by our dev Tilt instance.
 
 The full image can be docker pulled via: `docker pull ghcr.io/nucleuscloud/neosync/helm/app:latest`
 
 ### Worker
 
 The APP Helm chart can be used to deploy just the worker.
-The chart itself can be found [here](https://github.com/nucleuscloud/neosync/tree/main/worker/charts/worker).
+The chart itself can be found [here](https://github.com/sidneiweber/masksync/tree/main/worker/charts/worker).
 
-The local dev edition can be found in the [helmfile](https://github.com/nucleuscloud/neosync/blob/main/worker/dev/helm/helmfile.yaml) that is used by our dev Tilt instance.
+The local dev edition can be found in the [helmfile](https://github.com/sidneiweber/masksync/blob/main/worker/dev/helm/helmfile.yaml) that is used by our dev Tilt instance.
 
 The full image can be docker pulled via: `docker pull ghcr.io/nucleuscloud/neosync/helm/worker:latest`
 
-### Neosync Umbrella Chart
+### MaskSync Umbrella Chart
 
-The Neosync Umbrella Helm chart can be used to deploy all three resources listed above.
-The chart itself can be found [here](https://github.com/nucleuscloud/neosync/blob/main/charts/neosync).
+The MaskSync Umbrella Helm chart can be used to deploy all three resources listed above.
+The chart itself can be found [here](https://github.com/sidneiweber/masksync/blob/main/charts/neosync).
 
-This chart has no templates of its own and merely acts as a single helm entrypoint to deploy all of the Neosync services.
-It only contains a `Chart.yaml` that defines the three Neosync dependencies.
+This chart has no templates of its own and merely acts as a single helm entrypoint to deploy all of the MaskSync services.
+It only contains a `Chart.yaml` that defines the three MaskSync dependencies.
 
 The full image can be docker pulled via: `docker pull ghcr.io/nucleuscloud/neosync/helm/neosync:latest`
 
@@ -77,7 +77,7 @@ worker:
 
 These can easily be spread across multiple `values.yaml` files if desired to keep them separate, but they will still need to be nested underneath their respective chart name keys.
 
-## Install Neosync on a Kubernetes Cluster
+## Install MaskSync on a Kubernetes Cluster
 
 ### Prerequisites
 
@@ -92,7 +92,7 @@ This example uses the umbrella chart for simplicity.
 
 ### Basic Installation
 
-Neosync uses the OCI image format for Helm, so there is no need to add a separate registry prior to doing the install.
+MaskSync uses the OCI image format for Helm, so there is no need to add a separate registry prior to doing the install.
 
 This example assumes that an external Postgres database has been provisioned as well as a functioning Temporal instance (or cloud).
 In the future we will add support for these external dependencies to make it easier to get up and running quickly.
@@ -157,9 +157,9 @@ helm install oci://ghcr.io/nucleuscloud/neosync/helm/neosync --version <version>
 
 ## External Dependencies for Production Deployments
 
-We do not cover how to deploy a Postgres database for Neosync or the Temporal suite.
+We do not cover how to deploy a Postgres database for MaskSync or the Temporal suite.
 
-### Neosync Postgres DB
+### MaskSync Postgres DB
 
 Generally, we suggest going with a cloud provider to host the database, but if it's desired to host within Kubernetes, the [Kubernetes Operator](https://postgres-operator.readthedocs.io/en/latest/) is good option.
 
@@ -178,7 +178,7 @@ Redis serves as an optional external dependency. It's specifically required if p
 
 ## Tilt for Development Deployments
 
-For development, we use Tilt to set up and deploy Neosync to Kubernetes.
+For development, we use Tilt to set up and deploy MaskSync to Kubernetes.
 You can find all of the scripts in the various `Tiltfile`'s that can be found throughout our Github repository.
 The top level `Tiltfile` is the main driver that can be used to deploy everything (including external dependencies like Temporal).
 This is the quickest way to get up and running with a Kubernetes-enabled setup.

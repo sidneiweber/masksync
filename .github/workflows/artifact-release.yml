@@ -16,18 +16,20 @@ on:
       - docker/**
 
 jobs:
-  docker-backend:
-    name: Backend Docker Image
+  docker-version:
+    name: Docker Image Version
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-      packages: write
+    outputs:
+      pre_version: ${{ steps.next_pre_version.outputs.version }}
+      dev_version: ${{ steps.next_pre_version_develop.outputs.version }}
+      build_date: ${{ steps.current-time.outputs.CURRENT_TIME }}
+      image_prefix: ${{ steps.prefix.outputs.IMAGE_PREFIX }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
       - name: Calculate Next Pre-release version
         id: next_pre_version
         if: github.ref == 'refs/heads/main'
@@ -54,23 +56,46 @@ jobs:
         id: current-time
         run: echo "CURRENT_TIME=$(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> $GITHUB_OUTPUT
 
-      - name: Docker meta
-        id: meta
-        uses: docker/metadata-action@v5
-        with:
-          # list of Docker images to use as base name for tags
-          images: |
-            ghcr.io/nucleuscloud/neosync/api
-          # generate Docker tags based on the following events/attributes
-          tags: |
-            type=ref,event=branch
-            type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
-            type=semver,pattern={{major}}
-            type=semver,pattern={{raw}}
-            type=sha
-            type=raw,value=${{ steps.next_pre_version.outputs.version }},enable=${{ github.ref == format('refs/heads/{0}', 'main') }}
-            type=raw,value=${{ steps.next_pre_version_develop.outputs.version }},enable=${{ startsWith(github.ref, 'refs/heads/develop/v') }}
+      # Images are published under this repository's own GHCR namespace,
+      # e.g. ghcr.io/<owner>/<repo>/api. Registry paths must be lowercase.
+      - name: Image prefix
+        id: prefix
+        run: echo "IMAGE_PREFIX=ghcr.io/${GITHUB_REPOSITORY,,}" >> $GITHUB_OUTPUT
+
+  # Builds each image natively on amd64 and arm64 runners (no QEMU, no Depot),
+  # pushes each platform by digest, then docker-merge stitches the digests into
+  # one multi-arch tag set.
+  docker-build:
+    name: Docker Build (${{ matrix.image.name }}, ${{ matrix.platform.arch }})
+    needs: docker-version
+    runs-on: ${{ matrix.platform.runner }}
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - name: api
+            context: .
+            file: docker/Dockerfile.backend
+          - name: app
+            context: frontend
+            file: docker/Dockerfile.frontend
+          - name: worker
+            context: .
+            file: docker/Dockerfile.worker
+        platform:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
       - name: Login to GHCR
         uses: docker/login-action@v3
@@ -79,72 +104,66 @@ jobs:
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Set up Depot CLI
-        uses: depot/setup-action@v1
-
-      - name: Build and push
-        uses: depot/build-push-action@v1
+      - name: Docker meta
+        id: meta
+        uses: docker/metadata-action@v5
         with:
-          context: .
-          file: docker/Dockerfile.backend
+          images: ${{ needs.docker-version.outputs.image_prefix }}/${{ matrix.image.name }}
+
+      - name: Build and push by digest
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.image.context }}
+          file: ${{ matrix.image.file }}
           build-args: |
-            buildDate=${{ steps.current-time.outputs.CURRENT_TIME }}
+            buildDate=${{ needs.docker-version.outputs.build_date }}
             gitCommit=${{ github.sha }}
             gitVersion=${{ github.ref_name }}
-          platforms: linux/amd64,linux/arm64
-          push: ${{ github.event_name != 'pull_request' }}
-          tags: ${{ steps.meta.outputs.tags }}
+          platforms: linux/${{ matrix.platform.arch }}
           labels: ${{ steps.meta.outputs.labels }}
+          outputs: type=image,name=${{ needs.docker-version.outputs.image_prefix }}/${{ matrix.image.name }},push-by-digest=true,name-canonical=true,push=true
+          cache-from: type=gha,scope=${{ matrix.image.name }}-${{ matrix.platform.arch }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image.name }}-${{ matrix.platform.arch }}
 
-  docker-frontend:
-    name: Frontend Docker Image
+      - name: Export digest
+        run: |
+          mkdir -p "${{ runner.temp }}/digests"
+          digest="${{ steps.build.outputs.digest }}"
+          touch "${{ runner.temp }}/digests/${digest#sha256:}"
+
+      - name: Upload digest
+        uses: actions/upload-artifact@v4
+        with:
+          name: digests-${{ matrix.image.name }}-${{ matrix.platform.arch }}
+          path: ${{ runner.temp }}/digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+  docker-merge:
+    name: Docker Publish (${{ matrix.image }})
+    needs: [docker-version, docker-build]
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write
       packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [api, app, worker]
+    env:
+      IMAGE: ${{ needs.docker-version.outputs.image_prefix }}/${{ matrix.image }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Download digests
+        uses: actions/download-artifact@v4
         with:
-          fetch-depth: 0
-      - name: Calculate Next Pre-release version
-        id: next_pre_version
-        if: github.ref == 'refs/heads/main'
-        uses: paulhatch/semantic-version@v5.4.0
-        with:
-          version_format: "${major}.${minor}.${patch}-pre.${increment}"
-      - name: Extract develop version
-        id: extract_version
-        if: startsWith(github.ref, 'refs/heads/develop/v')
-        run: |
-          BRANCH_NAME="${GITHUB_REF#refs/heads/}"
-          VERSION_NUMBER="${BRANCH_NAME#develop/v}"
-          echo "VERSION=$VERSION_NUMBER" >> $GITHUB_OUTPUT
+          path: ${{ runner.temp }}/digests
+          pattern: digests-${{ matrix.image }}-*
+          merge-multiple: true
 
-      - name: Calculate Next Pre-release version (develop)
-        id: next_pre_version_develop
-        if: startsWith(github.ref, 'refs/heads/develop/v')
-        uses: paulhatch/semantic-version@v5.4.0
-        with:
-          version_format: "${{ steps.extract_version.outputs.VERSION }}.0-dev.${increment}"
-      - name: Docker meta
-        id: meta
-        uses: docker/metadata-action@v5
-        with:
-          # list of Docker images to use as base name for tags
-          images: |
-            ghcr.io/nucleuscloud/neosync/app
-          # generate Docker tags based on the following events/attributes
-          tags: |
-            type=ref,event=branch
-            type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
-            type=semver,pattern={{major}}
-            type=semver,pattern={{raw}}
-            type=sha
-            type=raw,value=${{ steps.next_pre_version.outputs.version }},enable=${{ github.ref == format('refs/heads/{0}', 'main') }}
-            type=raw,value=${{ steps.next_pre_version_develop.outputs.version }},enable=${{ startsWith(github.ref, 'refs/heads/develop/v') }}
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
       - name: Login to GHCR
         uses: docker/login-action@v3
         with:
@@ -152,59 +171,11 @@ jobs:
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Set up Depot CLI
-        uses: depot/setup-action@v1
-
-      - name: Build and push
-        uses: depot/build-push-action@v1
-        with:
-          file: docker/Dockerfile.frontend
-          context: frontend
-          platforms: linux/amd64,linux/arm64
-          push: ${{ github.event_name != 'pull_request' }}
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-
-  docker-worker:
-    name: Worker Docker Image
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-      packages: write
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Calculate Next Pre-release version
-        id: next_pre_version
-        if: github.ref == 'refs/heads/main'
-        uses: paulhatch/semantic-version@v5.4.0
-        with:
-          version_format: "${major}.${minor}.${patch}-pre.${increment}"
-      - name: Extract develop version
-        id: extract_version
-        if: startsWith(github.ref, 'refs/heads/develop/v')
-        run: |
-          BRANCH_NAME="${GITHUB_REF#refs/heads/}"
-          VERSION_NUMBER="${BRANCH_NAME#develop/v}"
-          echo "VERSION=$VERSION_NUMBER" >> $GITHUB_OUTPUT
-
-      - name: Calculate Next Pre-release version (develop)
-        id: next_pre_version_develop
-        if: startsWith(github.ref, 'refs/heads/develop/v')
-        uses: paulhatch/semantic-version@v5.4.0
-        with:
-          version_format: "${{ steps.extract_version.outputs.VERSION }}.0-dev.${increment}"
       - name: Docker meta
         id: meta
         uses: docker/metadata-action@v5
         with:
-          # list of Docker images to use as base name for tags
-          images: |
-            ghcr.io/nucleuscloud/neosync/worker
-          # generate Docker tags based on the following events/attributes
+          images: ${{ env.IMAGE }}
           tags: |
             type=ref,event=branch
             type=semver,pattern={{version}}
@@ -212,33 +183,27 @@ jobs:
             type=semver,pattern={{major}}
             type=semver,pattern={{raw}}
             type=sha
-            type=raw,value=${{ steps.next_pre_version.outputs.version }},enable=${{ github.ref == format('refs/heads/{0}', 'main') }}
-            type=raw,value=${{ steps.next_pre_version_develop.outputs.version }},enable=${{ startsWith(github.ref, 'refs/heads/develop/v') }}
-      - name: Login to GHCR
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.repository_owner }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+            type=raw,value=${{ needs.docker-version.outputs.pre_version }},enable=${{ github.ref == 'refs/heads/main' }}
+            type=raw,value=${{ needs.docker-version.outputs.dev_version }},enable=${{ startsWith(github.ref, 'refs/heads/develop/v') }}
 
-      - name: Set up Depot CLI
-        uses: depot/setup-action@v1
+      - name: Create manifest list and push
+        working-directory: ${{ runner.temp }}/digests
+        run: |
+          docker buildx imagetools create \
+            $(jq -cr '.tags | map("-t " + .) | join(" ")' <<< "$DOCKER_METADATA_OUTPUT_JSON") \
+            $(printf "${IMAGE}@sha256:%s " *)
 
-      - name: Build and push
-        uses: depot/build-push-action@v1
-        with:
-          context: .
-          file: docker/Dockerfile.worker
-          platforms: linux/amd64,linux/arm64
-          push: ${{ github.event_name != 'pull_request' }}
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
+      - name: Inspect image
+        run: docker buildx imagetools inspect "${IMAGE}:${{ steps.meta.outputs.version }}"
 
   helm-backend:
     name: Backend Helm Chart
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     needs:
-      - docker-backend
+      - docker-merge
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -338,8 +303,11 @@ jobs:
   helm-frontend:
     name: Frontend Helm Chart
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     needs:
-      - docker-frontend
+      - docker-merge
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -439,8 +407,11 @@ jobs:
   helm-worker:
     name: Worker Helm Chart
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     needs:
-      - docker-worker
+      - docker-merge
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -541,6 +512,9 @@ jobs:
   helm-top:
     name: Umbrella Helm Chart
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     needs:
       - helm-backend
       - helm-frontend
@@ -646,8 +620,10 @@ jobs:
   cli:
     name: CLI
     runs-on: ubuntu-latest
-    #  for now, only build when we cut a new tag
-    if: startsWith(github.ref, 'refs/tags/')
+    # Publishes to package registries (Homebrew tap, AUR, PyPI, npm) whose names and
+    # credentials still belong to upstream. Opt in with the repo variable
+    # PUBLISH_CLI_AND_SDKS=true once the fork has its own.
+    if: startsWith(github.ref, 'refs/tags/') && vars.PUBLISH_CLI_AND_SDKS == 'true'
     defaults:
       run:
         working-directory: cli
@@ -705,8 +681,10 @@ jobs:
   py-sdk-build:
     name: Python SDK Build
     runs-on: ubuntu-latest
-    #  for now, only build when we cut a new tag
-    if: startsWith(github.ref, 'refs/tags/')
+    # Publishes to package registries (Homebrew tap, AUR, PyPI, npm) whose names and
+    # credentials still belong to upstream. Opt in with the repo variable
+    # PUBLISH_CLI_AND_SDKS=true once the fork has its own.
+    if: startsWith(github.ref, 'refs/tags/') && vars.PUBLISH_CLI_AND_SDKS == 'true'
     defaults:
       run:
         working-directory: python
@@ -760,8 +738,10 @@ jobs:
   ts-sdk:
     name: TypeScript SDK Release
     runs-on: ubuntu-latest
-    #  for now, only build when we cut a new tag
-    if: startsWith(github.ref, 'refs/tags/')
+    # Publishes to package registries (Homebrew tap, AUR, PyPI, npm) whose names and
+    # credentials still belong to upstream. Opt in with the repo variable
+    # PUBLISH_CLI_AND_SDKS=true once the fork has its own.
+    if: startsWith(github.ref, 'refs/tags/') && vars.PUBLISH_CLI_AND_SDKS == 'true'
     permissions:
       contents: read
       id-token: write

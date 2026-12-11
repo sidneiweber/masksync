@@ -53,7 +53,7 @@ A Helm chart for Neosync that contains the api, app, and worker
 | api.fullnameOverride | string | `nil` | Fully overrides the chart name |
 | api.host | string | `"0.0.0.0"` | Sets the host that the backend will listen on. 0.0.0.0 is common for Kubernetes workloads. |
 | api.image.pullPolicy | string | `nil` | Overrides the default K8s pull policy |
-| api.image.repository | string | `"ghcr.io/nucleuscloud/neosync/api"` | The default image repository |
+| api.image.repository | string | `"ghcr.io/sidneiweber/masksync/api"` | The default image repository |
 | api.image.tag | string | `nil` | Overrides the image tag whose default is {{ printf "v%s" .Chart.AppVersion }} |
 | api.imagePullSecrets | list | `[]` | Define a list of image pull secrets that will be used by the deployment |
 | api.ingress.enabled | bool | `false` | Enable this if using K8s ingress to expose the backend to the internet |
@@ -113,7 +113,7 @@ A Helm chart for Neosync that contains the api, app, and worker
 | api.updateStrategy | string | `nil` | The strategy to use when rolling out new replicas |
 | api.volumeMounts | list | `[]` | Volumes that will be mounted to the deployment |
 | api.volumes | list | `[]` | Volumes that will be attached to the deployment |
-| app.analytics.enabled | bool | `true` | Enables analytics such as Posthog/Unify (if keys have been provided for them) |
+| app.analytics.enabled | bool | `false` | Enables analytics such as Posthog/Unify (if keys have been provided for them) |
 | app.auth.audience | string | `nil` | The audience that should be present in the JWT token |
 | app.auth.clientId | string | `nil` | The client id that will be used by the app to retrieve user tokens |
 | app.auth.clientSecret | string | `nil` | The client secret that will be used by the app |
@@ -132,7 +132,7 @@ A Helm chart for Neosync that contains the api, app, and worker
 | app.fullnameOverride | string | `nil` | Fully overrides the chart name |
 | app.host | string | `"0.0.0.0"` | Sets the host that the backend will listen on. 0.0.0.0 is common for Kubernetes workloads. |
 | app.image.pullPolicy | string | `nil` | Overrides the default K8s pull policy |
-| app.image.repository | string | `"ghcr.io/nucleuscloud/neosync/app"` | The default image repository |
+| app.image.repository | string | `"ghcr.io/sidneiweber/masksync/app"` | The default image repository |
 | app.image.tag | string | `nil` | Overrides the image tag whose default is {{ printf "v%s" .Chart.AppVersion }} |
 | app.imagePullSecrets | list | `[]` | Define a list of image pull secrets that will be used by the deployment |
 | app.ingress.enabled | bool | `false` | Enable this if using K8s ingress to expose the backend to the internet |
@@ -149,7 +149,7 @@ A Helm chart for Neosync that contains the api, app, and worker
 | app.otel.enabled | bool | `false` | whether or not to enable open telemetry settings |
 | app.otel.otlpPort | int | `4317` | Specifies the port that otel is listening on that the service will export metrics and traces to |
 | app.podAnnotations | object | `{}` | Provide a map of pod annotations that will be attached to the deployment's pod template annotations |
-| app.posthog.key | string | `"phc_qju45RhNvCDwYVdRyUjtWuWsOmLFaQZi3fmztMBaJip"` | Posthog Key |
+| app.posthog.key | string | `nil` | Posthog Key |
 | app.protometrics.enabled | bool | `false` |  |
 | app.resources.limits.cpu | string | `"500m"` | Sets the max CPU amount |
 | app.resources.limits.memory | string | `"512Mi"` | Sets the max Memory amount |
@@ -178,7 +178,7 @@ A Helm chart for Neosync that contains the api, app, and worker
 | worker.fullnameOverride | string | `nil` | Fully overrides the chart name |
 | worker.host | string | `"0.0.0.0"` | Sets the host that the backend will listen on. 0.0.0.0 is common for Kubernetes workloads. |
 | worker.image.pullPolicy | string | `nil` | Overrides the default K8s pull policy |
-| worker.image.repository | string | `"ghcr.io/nucleuscloud/neosync/worker"` | The default image repository |
+| worker.image.repository | string | `"ghcr.io/sidneiweber/masksync/worker"` | The default image repository |
 | worker.image.tag | string | `nil` | Overrides the image tag whose default is {{ printf "v%s" .Chart.AppVersion }} |
 | worker.imagePullSecrets | list | `[]` | Define a list of image pull secrets that will be used by the deployment |
 | worker.istio.enabled | bool | `false` | Whether or not to apply the default istio annotations/labels to the deployment |

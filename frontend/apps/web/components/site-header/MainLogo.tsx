@@ -7,7 +7,7 @@ interface MaskSyncSymbolProps {
 
 // The MaskSync symbol: a solid triangle (the original data) and its striped twin
 // (the masked copy). Uses currentColor so callers set the color with text-* classes.
-export function MaskSyncSymbol(props: MaskSyncSymbolProps): ReactElement {
+function MaskSyncSymbol(props: MaskSyncSymbolProps): ReactElement {
   const { className } = props;
   return (
     <svg
